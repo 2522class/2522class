@@ -6,242 +6,219 @@
 <title>留言板 · 临汾一中2522班</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/subpage.css">
+<script src="assets/motion.js"></script>
 <style>
-  :root {
-    --paper: #f6f1e6;
-    --paper-dark: #ece4d2;
-    --ink: #2a2620;
-    --ink-soft: #6b6255;
-    --flag-red: #b5342a;
-    --uniform-navy: #2c3e56;
-    --uniform-navy-light: #3f5474;
-    --hairline: rgba(42,38,32,0.18);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: 'Noto Sans SC', sans-serif; -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-  hr.rule { border: none; border-top: 1px solid var(--hairline); margin: 0; }
-
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(.2,.7,.3,1), transform 0.7s cubic-bezier(.2,.7,.3,1); }
-  .reveal.in-view { opacity: 1; transform: translateY(0); }
-
-  /* ---- Nav (simple) ---- */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(246,241,230,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--hairline);
-    box-shadow: 0 1px 0 rgba(42,38,32,0.06);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1000px; }
-  .nav-brand { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.05em; }
-  .nav-brand a { color: var(--ink); text-decoration: none; }
-  .nav-links { display: flex; gap: 26px; }
-  .nav-links a {
-    font-size: 13px; color: var(--ink-soft); text-decoration: none;
-    letter-spacing: 0.03em; transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--flag-red); }
-  .nav-links a.current { color: var(--flag-red); }
-
-  @media (max-width: 760px) {
-    nav .wrap { padding: 12px 24px; }
-    .nav-links { gap: 16px; }
-    .nav-links a { font-size: 12px; }
-  }
+  .wrap{max-width:760px}
 
   /* ---- Hero ---- */
-  .board-hero { padding: 72px 0 40px; text-align: center; }
-  .eyebrow {
-    font-size: 13px; letter-spacing: 0.35em; color: var(--flag-red); font-weight: 500; margin: 0 0 18px;
+  .board-hero{padding:72px 0 40px;text-align:center;--base:.35s}
+  .board-hero h1{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(28px,5vw,42px);margin:0 0 16px;
+    --d:.12s;--cs:.08s;--cd:1.3s;
   }
-  .board-hero h1 {
-    font-family: 'Noto Serif SC', serif; font-weight: 900;
-    font-size: clamp(28px, 5vw, 42px); margin: 0 0 16px;
+  .board-hero p:not(.eyebrow){font-size:14.5px;color:var(--ink-soft);line-height:1.9;max-width:440px;margin:0 auto;--d:.5s}
+  /* 「言」字印：先盖章落下，再缓缓浮动 */
+  .seal-float{
+    width:52px;height:52px;border-radius:50%;border:1.5px solid var(--flag-red);
+    display:flex;align-items:center;justify-content:center;margin:24px auto 0;
+    color:var(--flag-red);font-family:var(--serif);font-weight:700;font-size:16px;
+    --d:.95s;
   }
-  .board-hero p {
-    font-size: 14.5px; color: var(--ink-soft); line-height: 1.9;
-    max-width: 440px; margin: 0 auto;
+  .seal-wrap{animation:float 4.6s ease-in-out 2.2s infinite}
+  @keyframes float{
+    0%,100%{translate:0 0;rotate:0deg}
+    50%{translate:0 -8px;rotate:-4deg}
   }
-  .seal-float {
-    width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--flag-red);
-    display: flex; align-items: center; justify-content: center; margin: 24px auto 0;
-    color: var(--flag-red); font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 16px;
-    animation: float 3.5s ease-in-out infinite;
-  }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  hr.rule{--base:.55s}
 
   /* ---- Form ---- */
-  .board-form-sec { padding: 24px 0 56px; }
-  .form-card {
-    background: #fff; border: 1px solid var(--hairline); padding: 32px;
-    box-shadow: 0 1px 3px rgba(42,38,32,0.1);
+  .board-form-sec{padding:24px 0 56px}
+  .form-card{
+    position:relative;background:#fff;border:1px solid var(--hairline);padding:32px;
+    box-shadow:0 1px 3px rgba(42,38,32,.1);
+    transition:box-shadow .6s var(--e-out),border-color .5s;
+    --d:.1s;
   }
-  .form-row { margin-bottom: 18px; }
-  .form-row label {
-    display: block; font-size: 12.5px; color: var(--ink-soft);
-    letter-spacing: 0.05em; margin-bottom: 8px;
+  .form-card:focus-within{border-color:rgba(42,38,32,.28);box-shadow:0 24px 50px -30px rgba(42,38,32,.42)}
+  .form-row{margin-bottom:18px}
+  .form-row label{
+    display:block;font-size:12.5px;color:var(--ink-soft);
+    letter-spacing:.05em;margin-bottom:8px;transition:color .3s;
   }
-  .form-row input, .form-row textarea, .form-row select {
-    width: 100%; font-family: 'Noto Sans SC', sans-serif; font-size: 14px;
-    padding: 12px 14px; border: 1px solid var(--hairline); background: var(--paper);
-    color: var(--ink); transition: border-color 0.25s, background 0.25s;
+  .form-row:focus-within label{color:var(--flag-red)}
+  /* 输入框：聚焦时一道朱红线从中间向两侧铺开 */
+  .form-row input,.form-row textarea,.form-row select{
+    width:100%;font-family:var(--sans);font-size:14px;
+    padding:12px 14px;border:1px solid var(--hairline);color:var(--ink);
+    background:linear-gradient(var(--flag-red),var(--flag-red)) 50% 100%/0 2px no-repeat,var(--paper);
+    transition:border-color .3s,background-size .55s var(--e-out),background-color .3s;
   }
-  .form-row input:focus, .form-row textarea:focus, .form-row select:focus {
-    outline: none; border-color: var(--flag-red); background: #fff;
+  .form-row input:focus,.form-row textarea:focus,.form-row select:focus{
+    outline:none;border-color:rgba(181,52,42,.45);
+    background:linear-gradient(var(--flag-red),var(--flag-red)) 50% 100%/100% 2px no-repeat,#fff;
   }
-  .form-row textarea { resize: vertical; min-height: 90px; line-height: 1.7; }
-  .form-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
-  .char-count { font-size: 12px; color: var(--ink-soft); }
-  .submit-btn {
-    font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 500;
-    color: #fff; background: var(--uniform-navy); border: none; padding: 12px 30px;
-    cursor: pointer; letter-spacing: 0.03em; transition: background 0.25s, transform 0.15s;
+  .form-row textarea{resize:vertical;min-height:90px;line-height:1.7}
+  .form-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .char-count{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .submit-btn{
+    position:relative;overflow:hidden;
+    font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.03em;
+    color:#fff;border:none;padding:12px 30px;cursor:pointer;
+    background:linear-gradient(var(--flag-red),var(--flag-red)) 0 100%/100% 0 no-repeat,var(--uniform-navy);
+    transition:background-size .55s var(--e-io),scale .2s var(--e-out),opacity .3s;
   }
-  .submit-btn:hover { background: var(--uniform-navy-light); }
-  .submit-btn:active { transform: scale(0.97); }
-  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .submit-btn:hover{background-size:100% 100%,auto}
+  .submit-btn:active{scale:.97}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;background-size:100% 0,auto}
+  /* 发送中：按钮底部一道光带来回扫动 */
+  .submit-btn:disabled::before,.reply-submit-btn:disabled::before{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:40%;
+    background:rgba(255,255,255,.75);animation:kBusy 1s var(--e-io) infinite alternate;
+  }
+  @keyframes kBusy{from{translate:-100% 0}to{translate:250% 0}}
 
-  .form-note {
-    font-size: 12px; color: var(--ink-soft); margin-top: 14px; line-height: 1.8;
-    padding-top: 14px; border-top: 1px dashed var(--hairline);
+  .form-note{
+    font-size:12px;color:var(--ink-soft);margin-top:14px;line-height:1.8;
+    padding-top:14px;border-top:1px dashed var(--hairline);
   }
-  .form-note code {
-    background: var(--paper-dark); padding: 1px 6px; border-radius: 3px;
-    font-size: 11.5px; color: var(--flag-red);
+  .form-note code{
+    background:var(--paper-dark);padding:1px 6px;border-radius:3px;
+    font-size:11.5px;color:var(--flag-red);
   }
 
   /* ---- Message list ---- */
-  .board-list-sec { padding: 0 0 80px; }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
-  .sec-head h2 { font-family: 'Noto Serif SC', serif; font-size: 21px; font-weight: 700; margin: 0; }
-  .sec-head span { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.05em; }
+  .board-list-sec{padding:0 0 80px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+  .sec-head h2{font-family:var(--serif);font-size:21px;font-weight:700;margin:0}
+  .sec-head span{font-size:12px;color:var(--ink-soft);letter-spacing:.05em;--d:.3s}
 
-  .msg-list { list-style: none; margin: 0; padding: 0; }
-  .msg-item {
-    background: #fff; border: 1px solid var(--hairline); padding: 20px 22px;
-    margin-bottom: 16px; opacity: 0; transform: translateY(14px);
-    animation: msgIn 0.5s ease-out forwards;
+  .msg-list{list-style:none;margin:0;padding:0}
+  /* 读取中：骨架占位 + 扫光 */
+  .msg-list:empty{position:relative;min-height:236px}
+  .msg-list:empty::before,.msg-list:empty::after{
+    content:"";position:absolute;left:0;right:0;height:110px;
+    border:1px solid var(--hairline);
+    background:
+      linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) -150% 0/60% 100% no-repeat,
+      linear-gradient(var(--paper-dark),var(--paper-dark)) 22px 24px/96px 12px no-repeat,
+      linear-gradient(var(--paper-dark),var(--paper-dark)) 22px 54px/72% 10px no-repeat,
+      linear-gradient(var(--paper-dark),var(--paper-dark)) 22px 76px/48% 10px no-repeat,
+      #fff;
+    animation:kSkel 1.6s var(--e-soft) infinite;
   }
-  @keyframes msgIn { to { opacity: 1; transform: translateY(0); } }
-  .msg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .msg-author { font-family: 'Noto Serif SC', serif; font-weight: 600; font-size: 14.5px; color: var(--uniform-navy); }
-  .msg-time { font-size: 11.5px; color: var(--ink-soft); }
-  .msg-body { font-size: 14px; line-height: 1.8; color: var(--ink); white-space: pre-wrap; }
-  .msg-foot { margin-top: 10px; }
-  .reply-link {
-    font-size: 12px; color: var(--uniform-navy); cursor: pointer;
-    letter-spacing: 0.03em; user-select: none; transition: color 0.2s;
+  .msg-list:empty::after{top:126px;animation-delay:.18s}
+  @keyframes kSkel{to{background-position:250% 0,22px 24px,22px 54px,22px 76px,0 0}}
+
+  .msg-item{
+    position:relative;background:#fff;border:1px solid var(--hairline);padding:20px 22px;
+    margin-bottom:16px;
+    transition:border-color .4s,box-shadow .6s var(--e-out);
   }
-  .reply-link:hover { color: var(--flag-red); }
-  .msg-empty {
-    text-align: center; padding: 40px 20px; color: var(--ink-soft); font-size: 13.5px;
-    border: 1px dashed var(--hairline);
+  .msg-item:hover{border-color:rgba(42,38,32,.28);box-shadow:0 18px 36px -28px rgba(42,38,32,.45)}
+  .msg-item::before{
+    content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:2px;
+    background:var(--flag-red);scale:1 0;transform-origin:50% 0;
+    transition:scale .6s var(--e-out);
+  }
+  .msg-item:hover::before{scale:1 1}
+  /* 首次载入：依次浮现 */
+  .msg-item.is-first{
+    animation:kFade .9s var(--e-soft) calc(.15s + var(--i,0) * .07s) backwards,
+              kUp 1.2s var(--e-out) calc(.15s + var(--i,0) * .07s) backwards;
+  }
+  /* 新发布：从上方落入，朱红边线一闪 */
+  .msg-item.is-new{animation:kNewIn 1.1s var(--e-out) backwards}
+  .msg-item.is-new::before{animation:kNewBar 1.8s var(--e-out) .15s backwards}
+  @keyframes kNewIn{
+    from{opacity:0;translate:0 -18px;box-shadow:0 0 0 0 rgba(181,52,42,0)}
+    50%{box-shadow:0 0 0 6px rgba(181,52,42,.1)}
+  }
+  @keyframes kNewBar{0%{scale:1 0}40%{scale:1 1}72%{scale:1 1}100%{scale:1 0}}
+  .msg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .msg-author{font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--uniform-navy)}
+  .msg-time{font-size:11.5px;color:var(--ink-soft)}
+  .msg-body{font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-wrap}
+  .msg-foot{margin-top:10px}
+  .reply-link{
+    position:relative;font-size:12px;color:var(--uniform-navy);cursor:pointer;
+    letter-spacing:.03em;user-select:none;transition:color .3s;
+  }
+  .reply-link::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
+    scale:0 1;transform-origin:100% 50%;transition:scale .45s var(--e-out);
+  }
+  .reply-link:hover{color:var(--flag-red)}
+  .reply-link:hover::after{scale:1 1;transform-origin:0 50%}
+  .msg-empty{
+    text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:13.5px;
+    border:1px dashed var(--hairline);
+    animation:kFade .8s var(--e-soft) backwards,kUpS 1s var(--e-out) backwards;
   }
 
-  /* ---- Reply form ---- */
-  .reply-form {
-    display: none; margin-top: 14px; padding: 14px; background: var(--paper);
-    border: 1px solid var(--hairline);
+  /* ---- Reply form：高度平滑展开 / 收起 ---- */
+  .reply-form{
+    display:grid;grid-template-rows:0fr;
+    margin-top:0;background:var(--paper);border:1px solid transparent;
+    opacity:0;visibility:hidden;
+    transition:grid-template-rows .55s var(--e-out),margin-top .55s var(--e-out),
+               opacity .3s var(--e-soft),border-color .3s,visibility 0s linear .55s;
   }
-  .reply-form.show { display: block; }
-  .reply-form input, .reply-form textarea {
-    width: 100%; font-family: 'Noto Sans SC', sans-serif; font-size: 13px;
-    padding: 9px 12px; border: 1px solid var(--hairline); background: #fff;
-    color: var(--ink); margin-bottom: 10px;
+  .reply-form.show{
+    grid-template-rows:1fr;margin-top:14px;border-color:var(--hairline);
+    opacity:1;visibility:visible;
+    transition:grid-template-rows .6s var(--e-out),margin-top .6s var(--e-out),
+               opacity .45s var(--e-soft) .08s,border-color .3s,visibility 0s;
   }
-  .reply-form textarea { resize: vertical; min-height: 60px; line-height: 1.6; }
-  .reply-form input:focus, .reply-form textarea:focus { outline: none; border-color: var(--flag-red); }
-  .reply-form-foot { display: flex; justify-content: flex-end; gap: 8px; }
-  .reply-cancel-btn, .reply-submit-btn {
-    font-family: 'Noto Sans SC', sans-serif; font-size: 12.5px; font-weight: 500;
-    border: none; padding: 8px 18px; cursor: pointer; letter-spacing: 0.03em;
-    transition: background 0.25s, transform 0.15s;
+  .reply-inner{min-height:0;overflow:hidden}
+  .reply-pad{padding:14px}
+  .reply-form input,.reply-form textarea{
+    width:100%;font-family:var(--sans);font-size:13px;
+    padding:9px 12px;border:1px solid var(--hairline);color:var(--ink);margin-bottom:10px;
+    background:linear-gradient(var(--flag-red),var(--flag-red)) 50% 100%/0 2px no-repeat,#fff;
+    transition:border-color .3s,background-size .5s var(--e-out);
   }
-  .reply-cancel-btn { background: transparent; color: var(--ink-soft); }
-  .reply-cancel-btn:hover { color: var(--ink); }
-  .reply-submit-btn { background: var(--uniform-navy); color: #fff; }
-  .reply-submit-btn:hover { background: var(--uniform-navy-light); }
-  .reply-submit-btn:active { transform: scale(0.97); }
-  .reply-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .reply-form textarea{resize:vertical;min-height:60px;line-height:1.6}
+  .reply-form input:focus,.reply-form textarea:focus{outline:none;border-color:rgba(181,52,42,.45);background-size:100% 2px,auto}
+  .reply-form-foot{display:flex;justify-content:flex-end;gap:8px}
+  .reply-cancel-btn,.reply-submit-btn{
+    position:relative;overflow:hidden;
+    font-family:var(--sans);font-size:12.5px;font-weight:500;
+    border:none;padding:8px 18px;cursor:pointer;letter-spacing:.03em;
+    transition:background .3s,color .3s,scale .2s var(--e-out);
+  }
+  .reply-cancel-btn{background:transparent;color:var(--ink-soft)}
+  .reply-cancel-btn:hover{color:var(--ink)}
+  .reply-submit-btn{background:var(--uniform-navy);color:#fff}
+  .reply-submit-btn:hover{background:var(--uniform-navy-light)}
+  .reply-submit-btn:active{scale:.97}
+  .reply-submit-btn:disabled{opacity:.6;cursor:not-allowed}
 
   /* ---- Replies list ---- */
-  .replies-list { list-style: none; margin: 14px 0 0; padding: 14px 0 0 18px; border-left: 2px solid var(--hairline); }
-  .reply-item { margin-bottom: 14px; }
-  .reply-item:last-child { margin-bottom: 0; }
-  .reply-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .reply-author { font-family: 'Noto Serif SC', serif; font-weight: 600; font-size: 13px; color: var(--uniform-navy); }
-  .reply-time { font-size: 11px; color: var(--ink-soft); }
-  .reply-body { font-size: 13px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
+  .replies-list{list-style:none;margin:14px 0 0;padding:14px 0 0 18px;border-left:2px solid var(--hairline)}
+  .reply-item{margin-bottom:14px}
+  .reply-item:last-child{margin-bottom:0}
+  .reply-item.is-new{animation:kFade .8s var(--e-soft) backwards,kSlideR 1s var(--e-out) backwards}
+  @keyframes kSlideR{from{translate:-14px 0}}
+  .reply-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .reply-author{font-family:var(--serif);font-weight:600;font-size:13px;color:var(--uniform-navy)}
+  .reply-time{font-size:11px;color:var(--ink-soft)}
+  .reply-body{font-size:13px;line-height:1.7;color:var(--ink);white-space:pre-wrap}
 
-  footer { padding: 40px 0 72px; text-align: center; border-top: 1px solid var(--hairline); }
-  footer p { font-family: 'Noto Serif SC', serif; font-size: 14px; color: var(--ink-soft); }
-  footer a { color: var(--flag-red); text-decoration: none; }
+  footer{padding:40px 0 72px}
+  footer p{font-size:14px;line-height:1.7}
+  footer a{
+    color:var(--flag-red);text-decoration:none;
+    background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
+    transition:background-size .5s var(--e-out);
+  }
+  footer a:hover{background-size:100% 1px}
 
-  /* ---- Bottom bar (Python-style full menu) ---- */
-  .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(246,241,230,0.95);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--hairline);
-    box-shadow: 0 -1px 0 rgba(42,38,32,0.06);
-  }
-  .bottom-bar .wrap { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; max-width: 1000px; }
-  .bottom-bar .bb-brand {
-    font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 13px;
-    letter-spacing: 0.05em; color: var(--ink); white-space: nowrap;
-  }
-  .bb-menu { display: flex; list-style: none; margin: 0; padding: 0; }
-  .bb-item { position: relative; }
-  .bb-item > a {
-    display: flex; align-items: center; gap: 4px;
-    padding: 16px 13px; font-size: 13px; color: var(--ink-soft);
-    text-decoration: none; letter-spacing: 0.03em; transition: color 0.25s;
-    white-space: nowrap;
-  }
-  .bb-item > a:hover, .bb-item:hover > a { color: var(--flag-red); }
-  .bb-item .caret { font-size: 10px; opacity: 0.7; transition: transform 0.25s; }
-  .bb-item:hover .caret { transform: rotate(180deg); }
-  .bb-item.current > a { color: var(--flag-red); }
-  .bb-drop {
-    position: absolute; bottom: 100%; left: 0; min-width: 210px;
-    background: #fff; border: 1px solid var(--hairline);
-    box-shadow: 0 -8px 32px rgba(42,38,32,0.14);
-    opacity: 0; visibility: hidden; transform: translateY(8px);
-    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
-    padding: 10px 0; z-index: 50;
-  }
-  .bb-item:hover .bb-drop, .bb-item:focus-within .bb-drop {
-    opacity: 1; visibility: visible; transform: translateY(0);
-  }
-  .bb-drop .drop-title {
-    padding: 6px 20px 4px; font-size: 11px; letter-spacing: 0.15em;
-    color: var(--flag-red); font-weight: 500;
-  }
-  .bb-drop a {
-    display: block; padding: 9px 20px; font-size: 13px; color: var(--ink);
-    text-decoration: none; transition: background 0.2s, color 0.2s;
-    white-space: nowrap;
-  }
-  .bb-drop a:hover { background: var(--paper-dark); color: var(--flag-red); }
-  .bb-drop a.current { color: var(--flag-red); }
-  body { padding-bottom: 56px; }
-
-  @media (max-width: 760px) {
-    .bottom-bar .wrap { padding: 0 12px; }
-    .bottom-bar .bb-brand { display: none; }
-    .bb-menu { overflow-x: auto; }
-    .bb-item > a { padding: 14px 10px; font-size: 12px; }
-    .bb-drop { min-width: 180px; }
-  }
-
-  @media (max-width: 600px) {
-    .form-card { padding: 24px 20px; }
-    .form-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+  @media (max-width:600px){
+    .form-card{padding:24px 20px}
+    .form-foot{flex-direction:column;align-items:flex-start;gap:12px}
   }
 </style>
 </head>
@@ -260,18 +237,18 @@
 
 <header class="board-hero">
   <div class="wrap">
-    <p class="eyebrow">MESSAGE BOARD</p>
-    <h1>班级留言板</h1>
-    <p>写下你想对 2522 班说的话——一句祝福、一段回忆，或是毕业前想说却没来得及说的话。</p>
-    <div class="seal-float">言</div>
+    <p class="eyebrow" data-rv="sweep">MESSAGE BOARD</p>
+    <h1 data-rv="chars">班级留言板</h1>
+    <p data-rv="wipe">写下你想对 2522 班说的话——一句祝福、一段回忆，或是毕业前想说却没来得及说的话。</p>
+    <div class="seal-wrap"><div class="seal-float" data-rv="stamp">言</div></div>
   </div>
 </header>
 
-<hr class="rule">
+<hr class="rule" data-rv="line">
 
 <section class="board-form-sec">
   <div class="wrap">
-    <div class="form-card reveal">
+    <div class="form-card" id="formCard" data-rv="rise">
       <div class="form-row">
         <label for="msgName">你的名字 / 昵称</label>
         <input type="text" id="msgName" placeholder="例如：小王 / 匿名同学" maxlength="20">
@@ -290,9 +267,9 @@
 
 <section class="board-list-sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>大家的留言</h2>
-      <span id="msgCountLabel">共 0 条</span>
+    <div class="sec-head">
+      <h2 data-rv="chars">大家的留言</h2>
+      <span id="msgCountLabel" data-rv="sweep">共 0 条</span>
     </div>
     <ul class="msg-list" id="msgList"></ul>
   </div>
@@ -302,7 +279,7 @@
 
 <footer>
   <div class="wrap">
-    <p>回到 <a href="https://2522class.github.io/2522class">临汾一中 2522班 主页</a></p>
+    <p data-rv="rise">回到 <a href="https://2522class.github.io/2522class">临汾一中 2522班 主页</a></p>
   </div>
 </footer>
 
@@ -352,6 +329,13 @@
   </div>
 </div>
 
+<script>
+  Motion.page({
+    magnetic: '.submit-btn',
+    ripple: '.submit-btn'
+  });
+</script>
+
 <script type="module">
   // ============================================================
   // Supabase 留言板配置
@@ -359,17 +343,8 @@
   const SUPABASE_URL = "https://oforawiawewzckdamjvb.supabase.co";
   const SUPABASE_KEY = "sb_publishable_gCqttAFNoi4RTUuRu978tQ_xQaRp_-k";
 
-  // ---- 滚动淡入 ----
-  var reveals = document.querySelectorAll('.reveal');
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  reveals.forEach(function(el) { observer.observe(el); });
+  var M = window.Motion;
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
 
   var msgList = document.getElementById('msgList');
   var msgCountLabel = document.getElementById('msgCountLabel');
@@ -377,6 +352,10 @@
   var msgBody = document.getElementById('msgBody');
   var msgName = document.getElementById('msgName');
   var submitBtn = document.getElementById('submitBtn');
+  var formCard = document.getElementById('formCard');
+
+  // 已经显示过的留言 id：重新渲染时只让新出现的条目做入场动画
+  var knownIds = null;
 
   function escapeHtml(str) {
     var div = document.createElement('div');
@@ -400,7 +379,20 @@
     return d.getFullYear() + '-' + m + '-' + day + ' ' + hh + ':' + mm;
   }
 
+  // 小动效工具（WAAPI，减少动态偏好时跳过）
+  function play(el, frames, opts) {
+    if (!el || !el.animate || M.reduce) return;
+    el.animate(frames, Object.assign({ duration: 600, easing: EASE }, opts || {}));
+  }
+  function shake(el) {
+    play(el, [
+      { translate: '0 0' }, { translate: '-7px 0' }, { translate: '6px 0' },
+      { translate: '-4px 0' }, { translate: '2px 0' }, { translate: '0 0' }
+    ], { duration: 460, easing: 'ease-out' });
+  }
+
   function renderMessages(docs) {
+    var firstRender = knownIds === null;
     msgList.innerHTML = '';
     // 拆分主留言和回复
     var topLevel = docs.filter(function(m) { return !m.parent_id; });
@@ -421,13 +413,19 @@
       topLevel.forEach(function(m, i) {
         var li = document.createElement('li');
         li.className = 'msg-item';
-        li.style.animationDelay = (i * 0.05) + 's';
+        if (firstRender) {
+          li.classList.add('is-first');
+          li.style.setProperty('--i', Math.min(i, 10));
+        } else if (!knownIds.has(m.id)) {
+          li.classList.add('is-new');
+        }
 
         var replies = repliesByParent[m.id] || [];
         var repliesHtml = '';
         if (replies.length > 0) {
           repliesHtml = '<ul class="replies-list">' + replies.map(function(r) {
-            return '<li class="reply-item">' +
+            var fresh = !firstRender && !knownIds.has(r.id);
+            return '<li class="reply-item' + (fresh ? ' is-new' : '') + '">' +
               '<div class="reply-head">' +
                 '<span class="reply-author">' + escapeHtml(r.name) + '</span>' +
                 '<span class="reply-time">' + escapeHtml(formatTime(r.created_at)) + '</span>' +
@@ -446,24 +444,31 @@
           repliesHtml +
           '<div class="msg-foot"><span class="reply-link" data-id="' + m.id + '">回复</span></div>' +
           '<div class="reply-form" id="reply-form-' + m.id + '">' +
-            '<input type="text" placeholder="你的名字 / 昵称" maxlength="20" id="reply-name-' + m.id + '">' +
-            '<textarea placeholder="写下你的回复……" maxlength="200" id="reply-body-' + m.id + '"></textarea>' +
-            '<div class="reply-form-foot">' +
-              '<button class="reply-cancel-btn" data-cancel="' + m.id + '">取消</button>' +
-              '<button class="reply-submit-btn" data-submit="' + m.id + '">发送回复</button>' +
-            '</div>' +
+            '<div class="reply-inner"><div class="reply-pad">' +
+              '<input type="text" placeholder="你的名字 / 昵称" maxlength="20" id="reply-name-' + m.id + '">' +
+              '<textarea placeholder="写下你的回复……" maxlength="200" id="reply-body-' + m.id + '"></textarea>' +
+              '<div class="reply-form-foot">' +
+                '<button class="reply-cancel-btn" data-cancel="' + m.id + '">取消</button>' +
+                '<button class="reply-submit-btn" data-submit="' + m.id + '">发送回复</button>' +
+              '</div>' +
+            '</div></div>' +
           '</div>';
         msgList.appendChild(li);
       });
     }
-    msgCountLabel.textContent = '共 ' + topLevel.length + ' 条';
+    var label = '共 ' + topLevel.length + ' 条';
+    if (msgCountLabel.textContent !== label) {
+      msgCountLabel.textContent = label;
+      if (!firstRender) play(msgCountLabel, [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 700 });
+    }
+    knownIds = new Set(docs.map(function(m) { return m.id; }));
 
     // 绑定"回复"链接点击事件
     msgList.querySelectorAll('.reply-link').forEach(function(link) {
       link.addEventListener('click', function() {
         var id = link.getAttribute('data-id');
         document.getElementById('reply-form-' + id).classList.add('show');
-        document.getElementById('reply-name-' + id).focus();
+        document.getElementById('reply-name-' + id).focus({ preventScroll: true });
       });
     });
     // 绑定"取消"按钮
@@ -480,10 +485,12 @@
         window.submitReply(id, btn);
       });
     });
+    M.ripple('.reply-submit-btn');
   }
 
   msgBody.addEventListener('input', function() {
     charNum.textContent = msgBody.value.length;
+    msgBody.style.borderColor = '';
   });
 
   // 占位函数，防止异步加载导致的报错
@@ -528,6 +535,7 @@
       if (!body) {
         msgBody.style.borderColor = '#b5342a';
         msgBody.focus();
+        shake(msgBody);
         return;
       }
       submitBtn.disabled = true;
@@ -547,6 +555,10 @@
             charNum.textContent = '0';
             submitBtn.disabled = false;
             submitBtn.textContent = '发布留言';
+            play(formCard, [
+              { boxShadow: '0 0 0 0 rgba(181,52,42,.28)' },
+              { boxShadow: '0 0 0 16px rgba(181,52,42,0)' }
+            ], { duration: 900 });
             loadMessages();
           }
         })
@@ -567,6 +579,7 @@
       if (!body) {
         bodyInput.style.borderColor = '#b5342a';
         bodyInput.focus();
+        shake(bodyInput);
         return;
       }
       btnEl.disabled = true;
@@ -598,5 +611,5 @@
     msgList.innerHTML = '<li class="msg-empty">库加载失败，请检查网络连接后刷新。</li>';
   });
 </script>
+</body>
 </html>
-

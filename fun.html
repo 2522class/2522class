@@ -6,166 +6,70 @@
 <title>趣味项目 · 临汾一中2522班</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/subpage.css">
+<script src="assets/motion.js"></script>
 <style>
-  :root {
-    --paper: #f6f1e6;
-    --paper-dark: #ece4d2;
-    --ink: #2a2620;
-    --ink-soft: #6b6255;
-    --flag-red: #b5342a;
-    --uniform-navy: #2c3e56;
-    --uniform-navy-light: #3f5474;
-    --hairline: rgba(42,38,32,0.18);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: 'Noto Sans SC', sans-serif; -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
-  hr.rule { border: none; border-top: 1px solid var(--hairline); margin: 0; }
-
-  /* ---- Reveal animation ---- */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(.2,.7,.3,1), transform 0.7s cubic-bezier(.2,.7,.3,1); }
-  .reveal.in-view { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1.in-view { transition-delay: 0.1s; }
-  .reveal-delay-2.in-view { transition-delay: 0.2s; }
-
-  /* ---- Nav (simple) ---- */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(246,241,230,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--hairline);
-    box-shadow: 0 1px 0 rgba(42,38,32,0.06);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
-  .nav-brand { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.05em; }
-  .nav-brand a { color: var(--ink); text-decoration: none; }
-  .nav-links { display: flex; gap: 26px; }
-  .nav-links a {
-    font-size: 13px; color: var(--ink-soft); text-decoration: none;
-    letter-spacing: 0.03em; transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--flag-red); }
-  .nav-links a.current { color: var(--flag-red); }
-
   /* ---- Hero ---- */
-  .fun-hero { padding: 72px 0 44px; text-align: center; }
-  .eyebrow { font-size: 13px; letter-spacing: 0.35em; color: var(--flag-red); font-weight: 500; margin: 0 0 18px; }
-  .fun-hero h1 {
-    font-family: 'Noto Serif SC', serif; font-weight: 900;
-    font-size: clamp(28px, 5vw, 42px); margin: 0 0 16px;
+  .fun-hero{padding:72px 0 44px;text-align:center;--base:.35s}
+  .fun-hero .eyebrow{--d:0s}
+  .fun-hero h1{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(28px,5vw,42px);margin:0 0 16px;
+    --d:.12s;--cs:.09s;--cd:1.3s;
   }
-  .fun-hero p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.9; max-width: 440px; margin: 0 auto; }
+  .fun-hero p:not(.eyebrow){font-size:14.5px;color:var(--ink-soft);line-height:1.9;max-width:440px;margin:0 auto;--d:.5s}
+  hr.rule{--base:.55s}
 
   /* ---- Fun grid ---- */
-  .fun-grid-sec { padding: 24px 0 72px; }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
-  .sec-head h2 { font-family: 'Noto Serif SC', serif; font-size: 21px; font-weight: 700; margin: 0; }
-  .sec-head span { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.05em; }
-  .fun-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .fun-card {
-    background: #fff; border: 1px solid var(--hairline); padding: 28px 26px;
-    transition: transform 0.3s, box-shadow 0.3s;
+  .fun-grid-sec{padding:24px 0 72px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+  .sec-head h2{font-family:var(--serif);font-size:21px;font-weight:700;margin:0}
+  .sec-head span{font-size:12px;color:var(--ink-soft);letter-spacing:.05em;--d:.3s}
+  .fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;--d:.12s;--step:.12s}
+  .fun-card-link{display:block;color:inherit;text-decoration:none}
+  .fun-card{
+    position:relative;height:100%;
+    background:#fff;border:1px solid var(--hairline);padding:28px 26px;
+    transition:translate .6s var(--e-out),box-shadow .6s var(--e-out),border-color .5s;
   }
-  .fun-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(42,38,32,0.1); }
-  .fun-card .f-icon {
-    width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--flag-red); color: var(--flag-red);
-    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-    font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 15px;
+  .fun-card::after{
+    content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;
+    background:var(--flag-red);scale:0 1;transform-origin:0 50%;
+    transition:scale .6s var(--e-out);
   }
-  .fun-card h3 { font-family: 'Noto Serif SC', serif; font-size: 17px; font-weight: 600; margin: 0 0 8px; }
-  .fun-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.8; margin: 0 0 14px; }
-  .fun-card .f-meta {
-    display: inline-block; font-size: 12px; color: var(--uniform-navy);
-    letter-spacing: 0.05em; border-top: 1px solid var(--hairline); padding-top: 8px;
+  .fun-card-link:hover .fun-card{
+    translate:0 -6px;border-color:rgba(42,38,32,.28);
+    box-shadow:0 24px 46px -28px rgba(42,38,32,.5);
   }
-  .fun-card .f-meta.soon { color: var(--flag-red); }
-  .fun-card-link { display: block; color: inherit; text-decoration: none; }
-  .fun-card-link .fun-card { height: 100%; }
-  .fun-card-link:hover .f-meta { color: var(--flag-red); }
-
-  /* ---- Back ---- */
-  .back-sec { padding: 0 0 64px; text-align: center; }
-  .back-btn {
-    font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 500;
-    color: #fff; background: var(--uniform-navy); border: none; padding: 12px 32px;
-    cursor: pointer; letter-spacing: 0.03em; transition: background 0.25s, transform 0.15s;
-    display: inline-block; text-decoration: none;
+  .fun-card-link:hover .fun-card::after{scale:1 1}
+  .fun-card .f-icon{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid var(--flag-red);color:var(--flag-red);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+    font-family:var(--serif);font-weight:700;font-size:15px;
+    transition:background .4s var(--e-soft),color .4s var(--e-soft),rotate .7s var(--e-back);
+    --d:calc(.4s + var(--i,0) * .12s);
   }
-  .back-btn:hover { background: var(--uniform-navy-light); }
-  .back-btn:active { transform: scale(0.97); }
+  .fun-card-link:hover .f-icon{background:var(--flag-red);color:#fff;rotate:-12deg}
+  .fun-card h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:0 0 8px;width:fit-content;--d:calc(.5s + var(--i,0) * .12s)}
+  .fun-card p{font-size:13px;color:var(--ink-soft);line-height:1.8;margin:0 0 14px;--d:calc(.6s + var(--i,0) * .12s)}
+  .fun-card .f-meta{
+    display:inline-block;font-size:12px;color:var(--uniform-navy);
+    letter-spacing:.05em;border-top:1px solid var(--hairline);padding-top:8px;
+    transition:color .3s;
+    --d:calc(.78s + var(--i,0) * .12s);
+  }
+  .fun-card .f-meta .arr{display:inline-block;transition:translate .5s var(--e-out)}
+  .fun-card-link:hover .f-meta{color:var(--flag-red)}
+  .fun-card-link:hover .f-meta .arr{translate:5px 0}
+  .fun-card .f-meta.soon{color:var(--flag-red)}
 
   /* ---- Footer ---- */
-  footer { padding: 48px 0 72px; text-align: center; border-top: 1px solid var(--hairline); }
-  footer p {
-    font-family: 'Noto Serif SC', serif; font-size: 15px; color: var(--ink-soft);
-    line-height: 2; max-width: 460px; margin: 0 auto;
-  }
-  footer .sign { display: block; margin-top: 16px; font-size: 12px; letter-spacing: 0.2em; color: var(--flag-red); }
+  footer p{--cs:.045s}
+  footer .sign{--d:1.2s}
 
-  /* ---- Bottom bar (Python-style full menu) ---- */
-  .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(246,241,230,0.95);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--hairline);
-    box-shadow: 0 -1px 0 rgba(42,38,32,0.06);
-  }
-  .bottom-bar .wrap { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
-  .bottom-bar .bb-brand {
-    font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 13px;
-    letter-spacing: 0.05em; color: var(--ink); white-space: nowrap;
-  }
-  .bb-menu { display: flex; list-style: none; margin: 0; padding: 0; }
-  .bb-item { position: relative; }
-  .bb-item > a {
-    display: flex; align-items: center; gap: 4px;
-    padding: 16px 13px; font-size: 13px; color: var(--ink-soft);
-    text-decoration: none; letter-spacing: 0.03em; transition: color 0.25s;
-    white-space: nowrap;
-  }
-  .bb-item > a:hover, .bb-item:hover > a { color: var(--flag-red); }
-  .bb-item .caret { font-size: 10px; opacity: 0.7; transition: transform 0.25s; }
-  .bb-item:hover .caret { transform: rotate(180deg); }
-  .bb-item.current > a { color: var(--flag-red); }
-  .bb-drop {
-    position: absolute; bottom: 100%; left: 0; min-width: 210px;
-    background: #fff; border: 1px solid var(--hairline);
-    box-shadow: 0 -8px 32px rgba(42,38,32,0.14);
-    opacity: 0; visibility: hidden; transform: translateY(8px);
-    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
-    padding: 10px 0; z-index: 50;
-  }
-  .bb-item:hover .bb-drop, .bb-item:focus-within .bb-drop {
-    opacity: 1; visibility: visible; transform: translateY(0);
-  }
-  .bb-drop .drop-title {
-    padding: 6px 20px 4px; font-size: 11px; letter-spacing: 0.15em;
-    color: var(--flag-red); font-weight: 500;
-  }
-  .bb-drop a {
-    display: block; padding: 9px 20px; font-size: 13px; color: var(--ink);
-    text-decoration: none; transition: background 0.2s, color 0.2s;
-    white-space: nowrap;
-  }
-  .bb-drop a:hover { background: var(--paper-dark); color: var(--flag-red); }
-  .bb-drop a.current { color: var(--flag-red); }
-  body { padding-bottom: 56px; }
-
-  @media (max-width: 760px) {
-    .fun-grid { grid-template-columns: 1fr; }
-    nav .wrap { padding: 12px 24px; }
-    .nav-links { gap: 16px; }
-    .nav-links a { font-size: 12px; }
-    .bottom-bar .wrap { padding: 0 12px; }
-    .bottom-bar .bb-brand { display: none; }
-    .bb-menu { overflow-x: auto; }
-    .bb-item > a { padding: 14px 10px; font-size: 12px; }
-    .bb-drop { min-width: 180px; }
+  @media (max-width:760px){
+    .fun-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -184,27 +88,27 @@
 
 <header class="fun-hero">
   <div class="wrap">
-    <p class="eyebrow">FUN PROJECTS · CLASS 2522</p>
-    <h1>趣味项目</h1>
-    <p>学习之余的小天地——把有趣的想法变成好玩的项目，和同学们一起分享。</p>
+    <p class="eyebrow" data-rv="sweep">FUN PROJECTS · CLASS 2522</p>
+    <h1 data-rv="chars">趣味项目</h1>
+    <p data-rv="wipe">学习之余的小天地——把有趣的想法变成好玩的项目，和同学们一起分享。</p>
   </div>
 </header>
 
-<hr class="rule">
+<hr class="rule" data-rv="line">
 
 <section class="fun-grid-sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>项目一览</h2>
-      <span>PROJECTS</span>
+    <div class="sec-head">
+      <h2 data-rv="chars">项目一览</h2>
+      <span data-rv="sweep">PROJECTS</span>
     </div>
-    <div class="fun-grid">
-      <a class="fun-card-link reveal" href="zhizhiliao.html">
+    <div class="fun-grid" data-rv-stagger>
+      <a class="fun-card-link" href="zhizhiliao.html">
         <div class="fun-card">
-          <div class="f-icon">知</div>
-          <h3>竹知了</h3>
-          <p>拉一拉棉线，让竹片嗡嗡转起来，听一听夏天的蝉鸣——传统小玩具，在线就能玩。</p>
-          <span class="f-meta">已上线 · 点击体验 →</span>
+          <div class="f-icon" data-rv="stamp">知</div>
+          <h3 data-rv="sweep">竹知了</h3>
+          <p data-rv="wipe">拉一拉棉线，让竹片嗡嗡转起来，听一听夏天的蝉鸣——传统小玩具，在线就能玩。</p>
+          <span class="f-meta" data-rv="sweep">已上线 · 点击体验 <span class="arr">→</span></span>
         </div>
       </a>
     </div>
@@ -212,15 +116,15 @@
 </section>
 
 <section class="back-sec">
-  <div class="wrap">
+  <div class="wrap" data-rv="rise">
     <a class="back-btn" href="index.html">返回首页</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>学习认真，玩也尽兴。<br>愿 2522 班的每一天都闪闪发光。</p>
-    <span class="sign">— 临汾一中 2522班</span>
+    <p data-rv="ink">学习认真，玩也尽兴。<br>愿 2522 班的每一天都闪闪发光。</p>
+    <span class="sign" data-rv="sweep">— 临汾一中 2522班</span>
   </div>
 </footer>
 
@@ -271,18 +175,12 @@
 </div>
 
 <script>
-  var reveals = document.querySelectorAll('.reveal');
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  reveals.forEach(function(el) { observer.observe(el); });
+  Motion.page({
+    magnetic: '.back-btn',
+    tilt: '.fun-card',
+    ripple: '.back-btn'
+  });
 </script>
 
 </body>
 </html>
-

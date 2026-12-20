@@ -130,7 +130,7 @@ def main():
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>奶蛙 · 百万 3D 哈哈大笑剧场 (1 → 1,000,000 全 3D GPU 实时世界)</title>
 <style>
   :root {
@@ -290,8 +290,8 @@ def main():
   }
 
   .slider-block { flex: 1 1 250px; display: flex; flex-direction: column; gap: 4px; }
-  .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); font-weight: 700; }
-  .num-input-wrap { display: inline-flex; align-items: center; gap: 6px; }
+  .slider-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 12px; color: var(--text-muted); font-weight: 700; }
+  .num-input-wrap { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
   #countInput {
     width: 104px; padding: 3px 8px; border-radius: 8px;
     border: 1px solid var(--panel-border); background: var(--chip-bg); color: var(--text);
@@ -339,6 +339,108 @@ def main():
 
   #showDockBtn { position: fixed; right: 18px; bottom: 18px; z-index: 12; display: none; }
   #showDockBtn.visible { display: inline-flex; }
+
+  /* Mobile Compact Bottom Action Bar (keeps ~86% of phone screen completely clear!) */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 20px));
+    background: var(--panel-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    padding: 6px 8px;
+    box-shadow: var(--shadow);
+    z-index: 12;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  }
+  .mobile-bar.hidden {
+    transform: translate(-50%, calc(100% + 24px));
+    opacity: 0; pointer-events: none;
+  }
+  .m-play-btn {
+    flex: 1 1 auto;
+    height: 38px; border: none; border-radius: 999px;
+    background: linear-gradient(135deg, #ffd84a 0%, #ffa800 100%);
+    color: #1a1202; font-size: 13px; font-weight: 900;
+    cursor: pointer; white-space: nowrap; padding: 0 14px;
+    box-shadow: 0 6px 16px rgba(255, 178, 0, 0.32);
+  }
+  .m-play-btn.playing {
+    background: linear-gradient(135deg, #ff6b4a 0%, #e63946 100%);
+    color: #fff;
+  }
+  .m-btn {
+    flex: 0 0 auto;
+    height: 38px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--panel-border);
+    background: var(--chip-bg); color: var(--text);
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .m-btn.accent { color: var(--gold); border-color: rgba(255, 202, 58, 0.45); }
+
+  .dock-mobile-head {
+    display: none;
+    align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 1px solid rgba(140, 148, 168, 0.18);
+    font-size: 13px; font-weight: 800; color: var(--gold);
+  }
+  .dock-close-btn {
+    border: 1px solid var(--panel-border); background: var(--chip-bg); color: var(--text);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Responsive Mobile Portrait & Compact Landscape Adaptation */
+  @media (max-width: 768px), (max-height: 520px) {
+    .top-hud {
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: 10px; right: 10px; gap: 6px;
+      flex-wrap: nowrap; align-items: center;
+    }
+    .hud-card {
+      padding: 7px 11px; border-radius: 14px;
+      min-width: 0; flex: 0 1 auto;
+    }
+    .brand-row { gap: 7px; }
+    .brand-dot { width: 8px; height: 8px; }
+    .brand-title { font-size: 12px; white-space: nowrap; }
+    .brand-sub { display: none; }
+    .counter-wrap { margin-top: 3px; gap: 5px; }
+    .counter-num { font-size: 20px; }
+    .counter-unit { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 115px; }
+
+    .top-right { gap: 5px; justify-content: flex-end; flex-wrap: nowrap; flex-shrink: 0; }
+    .stat-pill { padding: 6px 9px; font-size: 11px; gap: 5px; }
+    .stat-pill .shot-tag, .stat-pill .sep-pipe { display: none; }
+    .icon-btn { padding: 6px 9px; font-size: 11px; }
+    #autoCamBtn, #nextShotBtn, #focusOneBtn, #resetCamBtn, #hideDockBtn { display: none; }
+    .m-hide { display: none; }
+    .stat-pill .eq-bars { display: none; }
+
+    #centerHint { display: none !important; }
+    #showDockBtn { display: none !important; }
+    .mobile-bar { display: flex; }
+
+    .dock {
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      width: calc(100vw - 16px);
+      max-height: 46vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px;
+      padding: 12px 14px 12px;
+    }
+    .dock-mobile-head { display: flex; }
+    .play-btn { min-width: 100%; height: 40px; font-size: 14px; }
+    .dock-footer { font-size: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -364,13 +466,13 @@ def main():
     <div class="stat-pill">
       <div class="eq-bars" id="eqBars"><span></span><span></span><span></span><span></span></div>
       <span id="fpsLabel">60 FPS</span>
-      <span style="opacity:0.35">|</span>
+      <span class="sep-pipe" style="opacity:0.35">|</span>
       <span class="shot-tag" id="shotLabel">机位 1/5 · 低仰角穿行</span>
     </div>
     <button class="icon-btn active" id="autoCamBtn" title="开启/关闭 5 机位自动拉近特写运镜（快捷键 C）">🎬 运镜中</button>
     <button class="icon-btn" id="nextShotBtn" title="切换下一个 3D 机位并自动拉近展示单只奶蛙细节（快捷键 V）">🎥 切机位</button>
     <button class="icon-btn" id="focusOneBtn" title="随机瞬移贴脸观察另一只 3D 奶蛙（快捷键 Z）">🔍 贴脸</button>
-    <button class="icon-btn" id="themeBtn" title="切换暗黑金殿 / 暖阳剧场">☀ 亮色</button>
+    <button class="icon-btn" id="themeBtn" title="切换暗黑金殿 / 暖阳剧场">☀<span class="m-hide"> 亮色</span></button>
     <button class="icon-btn" id="resetCamBtn" title="重置 3D 相机视角">⌖ 重置</button>
     <button class="icon-btn" id="hideDockBtn" title="收起控制台">▾ 收起</button>
   </div>
@@ -379,6 +481,10 @@ def main():
 <button id="centerHint">▶ 点击播放「哈哈大笑」原声合唱（或按空格键）</button>
 
 <div class="dock" id="controlDock">
+  <div class="dock-mobile-head">
+    <span>⚙ 奶蛙参数与阵型设置</span>
+    <button class="dock-close-btn" id="mobileCloseDockBtn">▾ 收起看画面</button>
+  </div>
   <div class="dock-row">
     <button class="play-btn" id="playBtn">▶ 播放哈哈大笑</button>
 
@@ -448,6 +554,13 @@ def main():
 
 <button class="icon-btn" id="showDockBtn">▴ 展开 3D 控制台</button>
 
+<div class="mobile-bar" id="mobileBar">
+  <button class="m-play-btn" id="mobilePlayBtn">▶ 哈哈大笑</button>
+  <button class="m-btn accent" id="mobileMillionBtn" title="切换 100万 / 100只">🔥100万</button>
+  <button class="m-btn" id="mobileShotBtn" title="切机位贴脸看细节">🎥机位</button>
+  <button class="m-btn" id="mobileSettingsBtn" title="展开/收起参数设置">⚙参数</button>
+</div>
+
 <script>
 (() => {
   const ATLAS_URI  = "data:image/webp;base64,__ATLAS_B64__";
@@ -485,6 +598,27 @@ def main():
   const showDockBtn = document.getElementById("showDockBtn");
   const controlDock = document.getElementById("controlDock");
   const burstBtn    = document.getElementById("burstBtn");
+  const mobileBar         = document.getElementById("mobileBar");
+  const mobilePlayBtn     = document.getElementById("mobilePlayBtn");
+  const mobileMillionBtn  = document.getElementById("mobileMillionBtn");
+  const mobileShotBtn     = document.getElementById("mobileShotBtn");
+  const mobileSettingsBtn = document.getElementById("mobileSettingsBtn");
+  const mobileCloseDockBtn= document.getElementById("mobileCloseDockBtn");
+
+  function isMobileLayout() {
+    return window.innerWidth <= 768 || window.innerHeight <= 520;
+  }
+
+  function setDockOpen(open) {
+    controlDock.classList.toggle("collapsed", !open);
+    if (isMobileLayout()) {
+      mobileBar.classList.toggle("hidden", open);
+      showDockBtn.classList.remove("visible");
+    } else {
+      mobileBar.classList.add("hidden");
+      showDockBtn.classList.toggle("visible", !open);
+    }
+  }
 
   // ---------------- 3D Camera & App State ----------------
   const SHOT_NAMES = [
@@ -1573,6 +1707,9 @@ def main():
     countInput.value = String(n);
     if (!fromSlider) countSlider.value = Math.log10(n).toFixed(4);
     presetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.count) === n));
+    if (mobileMillionBtn) {
+      mobileMillionBtn.textContent = (n === MAX_COUNT) ? "100只" : "🔥100万";
+    }
     if (!state.autoCam) {
       state.tDist = getSceneScale() * 1.05;
     }
@@ -1597,6 +1734,7 @@ def main():
       state.isLaughing = true;
       playBtn.textContent = "⏸ 暂停（集体凝视）";
       playBtn.classList.add("playing");
+      if (mobilePlayBtn) { mobilePlayBtn.textContent = "⏸ 暂停"; mobilePlayBtn.classList.add("playing"); }
       centerHint.classList.add("hidden");
       await audioEngine.start();
       spawnShockwave3D(0, 0, window.innerWidth * 0.5, window.innerHeight * 0.45, false);
@@ -1604,6 +1742,7 @@ def main():
       state.isLaughing = false;
       playBtn.textContent = "▶ 播放哈哈大笑";
       playBtn.classList.remove("playing");
+      if (mobilePlayBtn) { mobilePlayBtn.textContent = "▶ 哈哈大笑"; mobilePlayBtn.classList.remove("playing"); }
       audioEngine.stop();
     }
   }
@@ -1660,7 +1799,7 @@ def main():
   themeBtn.addEventListener("click", () => {
     state.lightTheme = !state.lightTheme;
     document.body.classList.toggle("theme-light", state.lightTheme);
-    themeBtn.textContent = state.lightTheme ? "☾ 暗黑" : "☀ 亮色";
+    themeBtn.innerHTML = state.lightTheme ? '☾<span class="m-hide"> 暗黑</span>' : '☀<span class="m-hide"> 亮色</span>';
   });
 
   resetCamBtn.addEventListener("click", () => {
@@ -1670,8 +1809,16 @@ def main():
     state.tTarget = [0, state.modeTo === 2 ? 11.5 : 3.0, 0];
   });
 
-  hideDockBtn.addEventListener("click", () => { controlDock.classList.add("collapsed"); showDockBtn.classList.add("visible"); });
-  showDockBtn.addEventListener("click", () => { controlDock.classList.remove("collapsed"); showDockBtn.classList.remove("visible"); });
+  hideDockBtn.addEventListener("click", () => setDockOpen(false));
+  showDockBtn.addEventListener("click", () => setDockOpen(true));
+  mobileCloseDockBtn.addEventListener("click", () => setDockOpen(false));
+  mobileSettingsBtn.addEventListener("click", () => setDockOpen(true));
+  mobilePlayBtn.addEventListener("click", togglePlay);
+  mobileShotBtn.addEventListener("click", nextCameraShot);
+  mobileMillionBtn.addEventListener("click", () => {
+    setCount(state.count === MAX_COUNT ? 100 : MAX_COUNT, false);
+    spawnShockwave3D(0, 0, window.innerWidth * 0.5, window.innerHeight * 0.45, state.isLaughing);
+  });
 
   burstBtn.addEventListener("click", () => {
     if (!state.isLaughing) togglePlay();
@@ -1692,19 +1839,47 @@ def main():
     else if (e.code === "KeyZ") focusRandomNaiwa();
   });
 
-  // ---------------- 3D Orbit / Pan / Dolly Pointer Controls ----------------
+  // ---------------- 3D Orbit / Pan / Dolly + Mobile 2-Finger Pinch-to-Zoom ----------------
   let dragMode = 0; // 0=none, 1=orbit, 2=pan
   let dragDist = 0, lastX = 0, lastY = 0;
   let lastCamEye = [0, 8, 24], lastCamRight = [1, 0, 0], lastCamUp = [0, 1, 0], lastCamFwd = [0, 0, -1];
+  const activePointers = new Map();
+  let lastPinchDist = 0;
 
   canvas.addEventListener("contextmenu", e => e.preventDefault());
   canvas.addEventListener("pointerdown", (e) => {
-    dragMode = (e.button === 2 || e.shiftKey) ? 2 : 1;
-    dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+    // On mobile, tapping the 3D canvas while settings drawer is open dismisses the drawer immediately!
+    if (isMobileLayout() && !controlDock.classList.contains("collapsed")) {
+      setDockOpen(false);
+    }
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 1) {
+      dragMode = (e.button === 2 || e.shiftKey) ? 2 : 1;
+      dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+    } else if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      dragMode = 0; dragDist = 99;
+    }
     canvas.setPointerCapture(e.pointerId);
   });
 
   canvas.addEventListener("pointermove", (e) => {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const curDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinchDist > 8 && curDist > 8) {
+        if (state.autoCam) setAutoCam(false);
+        const ratio = lastPinchDist / curDist;
+        state.tDist = Math.max(0.26, Math.min(220.0, state.tDist * ratio));
+      }
+      lastPinchDist = curDist;
+      return;
+    }
+
     if (!dragMode) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     dragDist += Math.hypot(dx, dy);
@@ -1722,13 +1897,21 @@ def main():
     }
   });
 
-  canvas.addEventListener("pointerup", (e) => {
-    dragMode = 0;
-    if (dragDist < 7) {
+  function onPointerEnd(e) {
+    const wasSingleTap = (activePointers.size === 1 && dragDist < 7);
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 0) {
+      dragMode = 0;
+      lastPinchDist = 0;
+    } else if (activePointers.size === 1) {
+      const rem = Array.from(activePointers.values())[0];
+      lastX = rem.x; lastY = rem.y;
+      dragMode = 1;
+    }
+    if (wasSingleTap) {
       if (!state.isLaughing) {
         togglePlay();
       } else {
-        // Raycast click onto 3D ground plane y = 0!
         const w = window.innerWidth, h = Math.max(1, window.innerHeight);
         const aspect = w / h, tf = 0.4452;
         const nx = (e.clientX / w) * 2.0 - 1.0;
@@ -1745,7 +1928,9 @@ def main():
         spawnShockwave3D(wx, wz, e.clientX, e.clientY, true);
       }
     }
-  });
+  }
+  canvas.addEventListener("pointerup", onPointerEnd);
+  canvas.addEventListener("pointercancel", onPointerEnd);
 
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
@@ -1756,12 +1941,18 @@ def main():
 
   // ---------------- Resize & Main 3D Render Loop ----------------
   let canvasW = 1, canvasH = 1;
+  let lastWasMobile = null;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
     canvasW = Math.max(1, Math.floor(window.innerWidth * dpr));
     canvasH = Math.max(1, Math.floor(window.innerHeight * dpr));
     canvas.width = canvasW; canvas.height = canvasH;
     gl.viewport(0, 0, canvasW, canvasH);
+    const mob = isMobileLayout();
+    if (mob !== lastWasMobile) {
+      lastWasMobile = mob;
+      setDockOpen(!mob);
+    }
   }
   window.addEventListener("resize", resize);
   resize();
